@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI PM Mastery Map — Senior to Staff Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15120f;
+    --bg2:#1a1612;
+    --surface:#1f1a15;
+    --surface-hi:#251f19;
+    --cream:#f1eae0;
+    --muted:#a99d8c;
+    --faint:#6f6557;
+    --line:rgba(241,234,224,0.09);
+    --line-hi:rgba(241,234,224,0.16);
+    --gap:#e08a5f;       /* focus / your gap */
+    --gap-soft:rgba(224,138,95,0.14);
+    --strength:#a9bd8e;  /* lead with this */
+    --strength-soft:rgba(169,189,142,0.13);
+    --solid:#8aa0b8;     /* stay sharp */
+    --solid-soft:rgba(138,160,184,0.13);
+    --coral:#d97757;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:300;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  /* atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(900px 520px at 78% -8%, rgba(217,119,87,0.13), transparent 60%),
+      radial-gradient(700px 600px at 5% 12%, rgba(138,160,184,0.06), transparent 55%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 30%, transparent 90%);
+    mask-image:radial-gradient(circle at 50% 30%, #000 30%, transparent 90%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:54px 26px 70px}
+
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  /* ---- header ---- */
+  header{margin-bottom:46px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;
+    letter-spacing:.32em;text-transform:uppercase;color:var(--coral);
+    display:flex;align-items:center;gap:12px;margin-bottom:20px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 12px var(--coral)}
+  .eyebrow .rule{flex:1;height:1px;background:var(--line-hi)}
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(38px,6.6vw,72px);line-height:1.02;letter-spacing:-0.02em;
+    color:var(--cream);margin-bottom:18px;
+  }
+  h1 em{font-style:italic;color:var(--coral)}
+  .sub{max-width:640px;font-size:16px;color:var(--muted);font-weight:300}
+  .sub b{color:var(--cream);font-weight:500}
+  .builtfor{
+    display:inline-flex;align-items:center;gap:10px;margin-top:24px;
+    border:1px solid var(--line-hi);border-radius:100px;padding:8px 16px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;
+    color:var(--cream);background:rgba(241,234,224,0.03);
+  }
+  .builtfor span{color:var(--faint)}
+
+  /* ---- cleared strip ---- */
+  .cleared{
+    margin:0 0 44px;border:1px solid var(--line);border-radius:14px;
+    padding:18px 22px;background:linear-gradient(180deg,rgba(241,234,224,0.025),transparent);
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;
+    animation:rise .8s .08s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .cleared .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--strength);white-space:nowrap;
+    display:flex;align-items:center;gap:8px;
+  }
+  .cleared .tag::before{content:"✓";font-size:13px;color:var(--strength)}
+  .cleared ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 8px;flex:1}
+  .cleared li{
+    font-size:12.5px;color:var(--faint);font-family:'IBM Plex Mono',monospace;
+    text-decoration:line-through;text-decoration-color:rgba(169,189,142,0.4);
+    padding:3px 10px;border:1px solid var(--line);border-radius:6px;
+  }
+
+  /* ---- section label ---- */
+  .seclabel{
+    display:flex;align-items:baseline;gap:14px;margin:0 0 22px;
+    animation:rise .8s .12s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .seclabel .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--coral);letter-spacing:.1em}
+  .seclabel h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(22px,3vw,30px);letter-spacing:-0.01em}
+  .seclabel .line{flex:1;height:1px;background:var(--line);align-self:center}
+  .seclabel .hint{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+  /* ---- legend ---- */
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-6px 0 26px}
+  .legend span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+  .dot.g{background:var(--gap)} .dot.s{background:var(--strength)} .dot.o{background:var(--solid)}
+
+  /* ---- grid ---- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,var(--surface),var(--bg2));
+    padding:24px 24px 22px 28px;overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;
+    animation:rise .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-hi);box-shadow:0 22px 50px -28px rgba(0,0,0,.8)}
+  .card.gap{--accent:var(--gap)}
+  .card.strength{--accent:var(--strength)}
+  .card.solid{--accent:var(--solid)}
+
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:6px}
+  .card .idx{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--faint);font-weight:500}
+  .card h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;letter-spacing:-0.01em;margin-top:2px}
+  .badge{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+    padding:5px 9px;border-radius:6px;white-space:nowrap;font-weight:500;flex-shrink:0;
+  }
+  .badge.gap{background:var(--gap-soft);color:var(--gap);border:1px solid rgba(224,138,95,.3)}
+  .badge.strength{background:var(--strength-soft);color:var(--strength);border:1px solid rgba(169,189,142,.3)}
+  .badge.solid{background:var(--solid-soft);color:var(--solid);border:1px solid rgba(138,160,184,.3)}
+
+  .why{font-size:13.5px;color:var(--muted);margin:10px 0 16px;font-weight:300}
+  .why b{color:var(--cream);font-weight:500}
+
+  .concepts{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+  .concepts li{font-size:13.5px;color:var(--cream);font-weight:300;padding-left:18px;position:relative}
+  .concepts li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.85}
+
+  .signal{
+    border-top:1px dashed var(--line-hi);padding-top:13px;font-size:12.5px;color:var(--muted);
+    display:flex;gap:9px;align-items:flex-start;
+  }
+  .signal .k{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;padding-top:2px;white-space:nowrap}
+  .signal i{font-style:italic;color:var(--cream)}
+
+  /* ---- edge block ---- */
+  .edge{
+    margin-top:48px;border:1px solid rgba(169,189,142,.28);border-radius:18px;
+    background:linear-gradient(160deg,rgba(169,189,142,.07),rgba(31,26,21,.6));
+    padding:34px 32px;position:relative;overflow:hidden;
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .edge .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--strength);margin-bottom:14px}
+  .edge h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(24px,3.4vw,34px);letter-spacing:-0.01em;margin-bottom:12px;max-width:680px}
+  .edge p.lead{font-size:15px;color:var(--muted);max-width:660px;margin-bottom:22px}
+  .edge p.lead b{color:var(--cream);font-weight:500}
+  .moves{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.moves{grid-template-columns:1fr}}
+  .move{display:flex;gap:13px;align-items:flex-start;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(21,18,15,.5)}
+  .move .n{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--strength);font-weight:600;padding-top:1px}
+  .move p{font-size:13.5px;color:var(--cream);font-weight:300}
+  .move p b{font-weight:500;color:#fff}
+
+  /* ---- trap footer ---- */
+  .trap{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  @media(max-width:720px){.trap{grid-template-columns:1fr}}
+  .trap .col{border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .trap .col.dont{background:rgba(224,138,95,.05);border-color:rgba(224,138,95,.22)}
+  .trap .col.do{background:rgba(169,189,142,.05);border-color:rgba(169,189,142,.22)}
+  .trap .lab{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+  .trap .dont .lab{color:var(--gap)} .trap .do .lab{color:var(--strength)}
+  .trap ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .trap li{font-size:13.5px;color:var(--cream);font-weight:300;padding-left:18px;position:relative}
+  .trap .dont li::before{content:"✕";position:absolute;left:0;color:var(--gap);font-size:11px;top:3px}
+  .trap .do li::before{content:"→";position:absolute;left:0;color:var(--strength);font-size:13px;top:1px}
+  .trap li b{font-weight:500}
+
+  .mantra{
+    margin-top:40px;text-align:center;font-family:'Fraunces',serif;font-style:italic;
+    font-size:clamp(18px,2.6vw,24px);color:var(--cream);font-weight:500;
+    padding:0 10px;animation:rise .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .mantra::before,.mantra::after{content:"";display:block;width:42px;height:1px;background:var(--line-hi);margin:20px auto}
+  .mantra span{color:var(--coral)}
+  .foot{text-align:center;margin-top:30px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .card:nth-child(1){animation-delay:.14s}.card:nth-child(2){animation-delay:.2s}
+  .card:nth-child(3){animation-delay:.26s}.card:nth-child(4){animation-delay:.32s}
+  .card:nth-child(5){animation-delay:.38s}.card:nth-child(6){animation-delay:.44s}
+  .card:nth-child(7){animation-delay:.5s}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">AI PM Mastery Map <span class="rule"></span> Senior → Staff Edition</div>
+    <h1>Think like an AI PM <em>at the frontier.</em></h1>
+    <p class="sub">Not a beginner roadmap. This maps the concepts that frontier-company loops <b>actually test</b>, weighted to your gaps and your edge. You already cleared the on-ramp. Spend your time where the bar is.</p>
+    <div class="builtfor">BUILT FOR SRI <span>//</span> SR PM, FINTECH <span>→</span> STAFF AI PM</div>
+  </header>
+
+  <div class="cleared">
+    <div class="tag">Cleared — don't relearn</div>
+    <ul>
+      <li>PM fundamentals</li>
+      <li>AI literacy</li>
+      <li>Prompt engineering basics</li>
+      <li>Python / pandas / NumPy</li>
+      <li>RAG basics</li>
+      <li>Shipping a first AI feature</li>
+    </ul>
+  </div>
+
+  <div class="seclabel">
+    <span class="num">01</span>
+    <h2>The real interview rubric</h2>
+    <span class="line"></span>
+    <span class="hint">7 domains · how frontier loops grade you</span>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot g"></i> Your gap — drill this</span>
+    <span><i class="dot s"></i> Your strength — lead with it</span>
+    <span><i class="dot o"></i> Solid — stay sharp</span>
+  </div>
+
+  <div class="grid">
+
+    <div class="card gap">
+      <div class="top"><div><div class="idx">01</div><h3>AI System Economics</h3></div><div class="badge gap">Articulate this</div></div>
+      <p class="why">Every token is a business decision. They want to hear you <b>reason about cost</b>, not just ship.</p>
+      <ul class="concepts">
+        <li>Token economics &amp; cost per query</li>
+        <li>Capability-per-dollar model selection</li>
+        <li>The latency / quality / cost triangle</li>
+        <li>When a smaller or cheaper model wins</li>
+        <li>Caching, batching, routing, distillation</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"Walk me through the unit economics of this feature."</i></div>
+    </div>
+
+    <div class="card gap">
+      <div class="top"><div><div class="idx">02</div><h3>Evaluation Systems</h3></div><div class="badge gap">Systematize this</div></div>
+      <p class="why">Evals are the new PRDs. Owning an AI product means <b>owning how it is measured</b>.</p>
+      <ul class="concepts">
+        <li>Offline vs online evals</li>
+        <li>Golden sets &amp; regression suites</li>
+        <li>LLM-as-judge and its failure modes</li>
+        <li>Human-in-the-loop labeling pipelines</li>
+        <li>Drift detection &amp; continuous monitoring</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"How would you know if this got worse after a model swap?"</i></div>
+    </div>
+
+    <div class="card strength">
+      <div class="top"><div><div class="idx">03</div><h3>AI Product Architecture</h3></div><div class="badge strength">Strength · go deeper</div></div>
+      <p class="why">Prompting is system design now, not chat input. <b>Context beats prompts.</b></p>
+      <ul class="concepts">
+        <li>Prompt &amp; context architecture</li>
+        <li>RAG, tools, memory, orchestration</li>
+        <li>Agentic patterns: planning, multi-step, recovery</li>
+        <li>Build vs buy vs fine-tune</li>
+        <li>Retrieval quality &amp; vector stores</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"Design the system behind this, not the prompt."</i></div>
+    </div>
+
+    <div class="card gap">
+      <div class="top"><div><div class="idx">04</div><h3>Production Readiness</h3></div><div class="badge gap">Narrate the gap</div></div>
+      <p class="why">Cool demos are not deployable systems. Shipping a prototype is easy. <b>Production is hard.</b></p>
+      <ul class="concepts">
+        <li>The prototype → production gap</li>
+        <li>Hallucination mitigation</li>
+        <li>Guardrails &amp; content moderation</li>
+        <li>Observability, logging, tracing</li>
+        <li>Failure modes &amp; graceful degradation</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"What breaks when this hits real traffic?"</i></div>
+    </div>
+
+    <div class="card solid">
+      <div class="top"><div><div class="idx">05</div><h3>AI UX &amp; Trust</h3></div><div class="badge solid">Solid · stay sharp</div></div>
+      <p class="why">AI UX is trust, control, and recoverability. <b>Design for a product that is sometimes wrong.</b></p>
+      <ul class="concepts">
+        <li>Probabilistic, not deterministic UX</li>
+        <li>Designing for uncertainty</li>
+        <li>Human-in-the-loop &amp; undo paths</li>
+        <li>Transparency &amp; explainability</li>
+        <li>Error states as first-class design</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"How does the UX handle the model being wrong?"</i></div>
+    </div>
+
+    <div class="card solid">
+      <div class="top"><div><div class="idx">06</div><h3>Responsible AI &amp; Risk</h3></div><div class="badge solid">Know the frame</div></div>
+      <p class="why">Reliability, privacy, hallucination are product problems now. <b>This quietly ends careers when ignored.</b></p>
+      <ul class="concepts">
+        <li>Bias &amp; fairness</li>
+        <li>Privacy, PII, data rights</li>
+        <li>Compliance: GDPR, HIPAA, SOC 2</li>
+        <li>Safety &amp; red-teaming</li>
+        <li>Risk ownership at the PM level</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"Where could this harm a user or the business?"</i></div>
+    </div>
+
+    <div class="card strength">
+      <div class="top"><div><div class="idx">07</div><h3>AI Strategy &amp; Moats</h3></div><div class="badge strength">Strength · fintech edge</div></div>
+      <p class="why">Today's moat becomes tomorrow's commodity. <b>This is where your 8 years compound.</b></p>
+      <ul class="concepts">
+        <li>AI opportunity sizing</li>
+        <li>Moats vs commoditization</li>
+        <li>Unit economics of AI products</li>
+        <li>Adoption &amp; rollout strategy</li>
+        <li>Where AI shifts the business model</li>
+      </ul>
+      <div class="signal"><span class="k">They ask</span><i>"Why build this, and not buy it?"</i></div>
+    </div>
+
+  </div>
+
+  <div class="edge">
+    <div class="kicker">Your unfair advantage</div>
+    <h2>Package what you've shipped. Don't relearn it.</h2>
+    <p class="lead">Most candidates have <b>read</b> about AI. You've shipped open-source AI tools and co-authored a paper on inference efficiency. That is rare signal. The work now is narration, in the language above.</p>
+    <div class="moves">
+      <div class="move"><span class="n">01</span><p>Turn <b>Scam Shield</b> and the <b>Options Flow Agent</b> into AI PM case studies: model choice, cost &amp; latency tradeoffs, eval plan, prototype-vs-production gaps.</p></div>
+      <div class="move"><span class="n">02</span><p>Lead your resume and LinkedIn with <b>eval and economics</b> language. Not "used the Claude API."</p></div>
+      <div class="move"><span class="n">03</span><p>Make the <b>SERR-CASCADE paper</b> visible. Inference efficiency is exactly the conversation frontier labs are having.</p></div>
+      <div class="move"><span class="n">04</span><p>Prep AI-specific loops: <b>product sense for AI, AI system design, AI metrics, AI strategy.</b> They differ from generic PM rounds.</p></div>
+    </div>
+  </div>
+
+  <div class="trap">
+    <div class="col dont">
+      <div class="lab">Don't</div>
+      <ul>
+        <li>Buy the certification</li>
+        <li>Relearn Python or PM fundamentals</li>
+        <li>Follow a 20-step beginner map</li>
+        <li>Grind tutorials to feel "caught up"</li>
+      </ul>
+    </div>
+    <div class="col do">
+      <div class="lab">Do</div>
+      <ul>
+        <li>Write <b>one sharp case study</b> in the language above</li>
+        <li>Drill the three gap domains out loud</li>
+        <li>Reframe shipped work as owned outcomes</li>
+        <li>Reach out direct — AI-native roles rarely syndicate</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mantra">They hire the one who <span>already shipped</span><br>and can explain why it holds up at scale.</div>
+  <div class="foot">Reference card · refine as the loops teach you what they weigh</div>
+
+</div>
+</body>
+</html>
